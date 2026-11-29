@@ -1,0 +1,6 @@
+<div class="payment-pending">
+  <h2>Payment Processing</h2>
+  <p>Your payment is being confirmed. Please wait.</p>
+  <p>Order ID: <%= order._id %></p>
+  <p>Amount: ₦<%= Number(order.totalAmount).toLocaleString("en-NG") %></p>
+</div>

@@ -1,0 +1,11 @@
+<div class="payment-success">
+  <h2>Payment Successful!</h2>
+  <p>Your payment has been confirmed.</p>
+
+  <h1>
+    ₦<%= Number(order.totalAmount).toLocaleString("en-NG") %>
+  </h1>
+
+  <p>Order ID: <%= order._id %></p>
+  <p>Reference: <%= order.paymentReference %></p>
+</div>
