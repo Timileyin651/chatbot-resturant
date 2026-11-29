@@ -6,7 +6,7 @@ require('dotenv').config();
 const app = require("./app");
 const db = require('./config/db');
 const PORT = process.env.PORT;
-const HOST = process.env.HOST;
+const HOST = process.env.HOST || "0.0.0.0";
 
 const server = http.createServer(app);
 const io = new Server(server);
