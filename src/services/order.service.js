@@ -63,7 +63,7 @@ async function savePaymentReference(orderId, reference){
 }
 
 async function updatePaymentStatus(reference, status){
-  return await Order.findByIdAndUpdate(
+  return await Order.findOneAndUpdate(
     {paymentReference: reference},
     {paymentStatus: status},
     {new: true}

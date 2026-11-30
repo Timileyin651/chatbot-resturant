@@ -4,6 +4,8 @@ async function initializeTransaction(payload){
     if(!email || !orderId || !Number.isFinite(Number(amount)) || Number(amount) <= 0){
         throw new Error('Invalid payment information');
     }
+    const callbackUrl = `${process.env.BASE_URL}/payments/verify`;
+    console.log("CALLBACK URL:", callbackUrl);
     const response = await fetch(
         "https://api.paystack.co/transaction/initialize",
         {
