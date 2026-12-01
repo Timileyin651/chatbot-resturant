@@ -52,6 +52,7 @@ function registerChatSocket(io) {
         }
         const orderData = await orderService.placeOrder({email,menuItems});
         console.log('OrderData', orderData);
+        // console.log('OrderData', menuItems);
         const payment = await paysackService.initializeTransaction(orderData);
         console.log("PaymentData", payment)
         await orderService.savePaymentReference(orderData.orderId,payment.data.reference)
@@ -71,7 +72,35 @@ function registerChatSocket(io) {
         });
         
       }
+    });
+
+    socket.on("user:previousOrder", async(payload, callback) => {
+      try {
+        const {email} = payload || {};
+        if(!email){
+          return callback?.({
+            success: false,
+            messsage: "Email field is required"
+          });
+        }
+        const previousOrder = await orderService.getPreviousOrders(email)
+        // console.log(JSON.stringify(previousOrder, null, 3));
+        return callback?.({
+          success:true,
+          data: {
+            previousOrders: previousOrder,
+            message:'Order history received successfully'
+          }
+        })
+      } catch (error) {
+        console.log('user:previousOrder', error);
+        return callback?.({
+          success: false,
+          message: error.message || "Unable to retrieve previous orders"
+        });
+      }
     })
+
 
     socket.on("disconnect", () => {
       console.log(`Disconnected: ${socket.id}`);

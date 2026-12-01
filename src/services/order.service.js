@@ -76,4 +76,28 @@ async function findOrderByReference(reference){
   });
 }
 
-module.exports = { placeOrder, savePaymentReference, updatePaymentStatus, findOrderByReference}
+async function getPreviousOrders(email){
+  const user = await User.findOne({email})
+  const data = await Order.find({user: user._id, paymentStatus: 'paid'})
+  .select("totalAmount paymentStatus menuItems")
+  .populate('menuItems.menuItem');
+  if(data.length === 0){
+    return {
+      message: 'No orders yet',
+      orders: []
+    };
+  }
+  console.log('data', data)
+  return {
+    orders: data.map(order => ({
+      totalAmount: order.totalAmount,
+      menuItems: order.menuItems.map(item => ({
+        name: item.menuItem.name,
+        quantity: item.quantity
+      })),
+    })),
+    message: "Previous orders retrieved successfully",
+  }
+}
+
+module.exports = { placeOrder, savePaymentReference, updatePaymentStatus, findOrderByReference, getPreviousOrders}

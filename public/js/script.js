@@ -15,16 +15,13 @@ const selectedItems = [];
 const menuItems = document.querySelectorAll(".menu-item");
 const singleMenu = document.querySelector(".menu-item");
 const currentOrder = document.getElementById("current-order-card");
-// const payment = document.getElementById("payment-success");
+const orderHistory = document.getElementById("order-history-card");
 let userData;
 let cart = [];
-let orderHistory = [];
+let  = [];
 let isCheckedIn = false;
 
 function showCurrentOrder() {
-  // currentOrder.hidden = false;
-  // currentOrder.classList.remove("hidden");
-
   setHidden(currentOrder, false);
   currentOrder.open = true;
   setHidden(menuCard, true);
@@ -78,14 +75,65 @@ function showCurrentOrder() {
   });
   totalAmount.textContent = `₦${total.toLocaleString("en-NG")}`;
   setHidden(totalContainer, false);
-  // const totalLi = document.createElement("li");
-  // totalLi.className = "menu-card__item";
-  // totalLi.innerHTML = "<strong>Total</strong>";
-  // const totalPrice = document.createElement('strong');
-  // totalPrice.style.marginLeft = "auto";
-  // totalPrice.textContent = "₦" + total.toLocaleString("en-NG");
-  // totalLi.appendChild(totalPrice);
-  // list.appendChild(totalLi)
+}
+
+function showOrderHistory(previousOrders){
+  setHidden(orderHistory, false);
+  orderHistory.open = true
+  setHidden(menuCard, true);
+  setHidden(userInput, true);
+  setHidden(phoneInput, true);
+  setHidden(emailInput, true);
+  setHidden(currentOrder,true);
+  const list = document.getElementById("current-order-history");
+  const totalContainer = document.getElementById("order-history-total");
+  const totalAmount = document.getElementById("order-history-total-amount");
+  list.innerHTML ="";
+  if(!previousOrders || !previousOrders.orders.length){
+    list.innerHTML = `
+    <div class="menu-card_item">
+      You have no previous orders.
+    </div>
+    `
+    setHidden(totalContainer, true);
+    return;
+  }
+  previousOrders.orders.forEach((order, index) => {
+    const heading = document.createElement("div");
+    heading.className = "menu-card__item";
+    heading.innerHTML = `<strong>Order ${index + 1}</strong>`;
+
+    list.appendChild(heading);
+
+    order.menuItems.forEach(({name,quantity}) => {
+      const itemElement = document.createElement("div");
+      itemElement.className = "menu-card__item";
+      //render quantity
+      const qty = document.createElement("span");
+      qty.className = "menu-card__code";
+      qty.textContent = quantity + "x";
+
+      //render order  name
+      const nameEl = document.createElement("span");
+      nameEl.textContent = name;
+      itemElement.append(qty, nameEl);
+      list.appendChild(itemElement);
+
+      //render amount
+      const total = document.createElement("div");
+      total.className = "order-total";
+      const totalLabel = document.createElement("span");
+
+      //render total
+      const totalPrice = document.createElement("span");
+      totalPrice.textContent = `₦${order.totalAmount.toLocaleString("en-NG")}`;
+      total.append(totalLabel, totalPrice);
+      list.appendChild(total);
+
+    })
+    setHidden(totalContainer, true);
+  })
+
 }
 
 function displayOrder() {
@@ -120,24 +168,6 @@ function displayOrder() {
       cart.push(orderData);
     }
     console.log("Current cart:", cart);
-
-    // if(confirmOrder){
-    //   const quantity = item.querySelector(".menu-item__quantity").value;
-    //   const payload = {
-    //     menuItems:[{
-    //       menuItem :item.dataset.id,
-    //       quantity:Number(quantity)
-    //     }],
-    //     email:userData
-    //   };
-    //   socket.emit("user:placeOrder",payload, (response) => {
-    //     if(!response){
-    //       console.log('No response from server');
-    //       return;
-    //     }
-    //   })
-    //   console.log(payload);
-    // }
   });
 }
 
@@ -190,7 +220,6 @@ chatForm.addEventListener("submit", (e) => {
         } else {
           console.log(response.message);
         }
-        // messageInput.ariaPlaceholder = 'Click Menu to add to cart'
       });
     }
   } else if (promptNumber === 97) {
@@ -221,15 +250,6 @@ chatForm.addEventListener("submit", (e) => {
         return;
       }
       if(response.success){
-        // isCheckedIn = true;
-        // setHidden(menuCard, true);
-        // setHidden(userInput, true);
-        // setHidden(phoneInput, true);
-        // setHidden(emailInput, true);
-        // setHidden(currentOrder,true);
-        // setHidden(payment,false)
-        // console.log("User registered successfully:", response.data);
-        // cart  = [];
         console.log("Order created:", response.data.orderId);
         console.log("Payment reference:", response.data.reference);
         console.log("authorizationUrl", response.data.authorizationUrl)
@@ -240,7 +260,29 @@ chatForm.addEventListener("submit", (e) => {
       }
     });
   }
-  // else if(promptNumber === 99)
+  else if(promptNumber === 98){
+    const payload = {
+      email: emailInput.value.trim().toLowerCase()
+    }
+    console.log(payload);
+    socket.emit("user:previousOrder", payload, (response) => {
+      if(!response){
+        console.log("No response from server");
+        return;
+      }
+      if(response.success){
+        isCheckedIn = true;
+        setHidden(menuCard, true);
+        setHidden(userInput, true);
+        setHidden(phoneInput, true);
+        setHidden(emailInput, true);
+        // console.log(response.data.previousOrders)
+        showOrderHistory(response.data.previousOrders);
+      }
+    })
+
+  }
+
 });
 
 
