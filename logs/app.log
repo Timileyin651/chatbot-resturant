@@ -1,0 +1,63 @@
+{"level":"info","message":"Connected tXDGGfg2t6uYctnBAAAA","timestamp":"2026-12-02T20:35:19.493Z"}
+{"level":"info","message":"userInfo","timestamp":"2026-12-02T20:36:08.078Z","userExist":{"__v":0,"_id":"6b06b3c3894751604c34cbf4","createdAt":"2026-11-25T10:09:07.818Z","email":"san@gmail.com","name":"san","phone":"08111111111","updatedAt":"2026-11-25T10:09:07.818Z"}}
+{"level":"info","message":"Connected 6pMBQC7U6HPhgXgOAAAA","timestamp":"2026-12-02T20:37:39.260Z"}
+{"level":"info","message":"Connected rmG_onSxHGbRq5peAAAA","timestamp":"2026-12-02T20:37:53.198Z"}
+{"level":"info","message":"Connected g3dkEV-KppnV6nwlAAAA","timestamp":"2026-12-02T20:37:55.189Z"}
+{"level":"info","message":"Connected gMnXu_TGT4y-WmN7AAAA","timestamp":"2026-12-02T20:37:57.198Z"}
+{"level":"info","message":"Connected _2OCeGe96iTaTPqxAAAA","timestamp":"2026-12-02T20:42:14.195Z"}
+{"level":"info","message":"Connected EVINY-cI1NIM5O2xAAAA","timestamp":"2026-12-02T20:42:20.194Z"}
+{"level":"info","message":"Connected FBxb14KfF-BoVeNUAAAA","timestamp":"2026-12-02T20:43:45.195Z"}
+{"level":"info","message":"Connected TCki6sKeyUE1CU3AAAAA","timestamp":"2026-12-02T20:43:50.195Z"}
+{"level":"info","message":"Connected yHjnoxqUHSuPXt6RAAAA","timestamp":"2026-12-02T20:43:53.230Z"}
+{"level":"error","message":"Socket disconnected","socketId":"yHjnoxqUHSuPXt6RAAAA","timestamp":"2026-12-02T20:44:17.036Z"}
+{"level":"info","message":"Connected 1lPN3vpCMa6NB2BoAAAB","timestamp":"2026-12-02T20:44:17.684Z"}
+{"level":"info","message":"Order history received successfully","previousOrder":{"message":"Previous orders retrieved successfully","orders":[{"menuItems":[{"name":"Margherita Pizza","quantity":1}],"totalAmount":4500},{"menuItems":[{"name":"Margherita Pizza","quantity":1}],"totalAmount":4500},{"menuItems":[{"name":"Margherita Pizza","quantity":1}],"totalAmount":4500}]},"timestamp":"2026-12-02T20:44:43.851Z"}
+{"error":"All fields are required","level":"error","message":"User check-Out error","timestamp":"2026-12-02T20:44:53.982Z"}
+{"level":"info","message":"Connected thYU_rmCYVoMkZFfAAAA","timestamp":"2026-12-02T20:45:23.251Z"}
+{"level":"info","message":"Connected aaAknIU8AsQ8xeHCAAAA","timestamp":"2026-12-02T20:45:29.201Z"}
+{"level":"info","message":"Connected fK6N5oghSaqBuf3gAAAA","timestamp":"2026-12-02T20:45:33.248Z"}
+{"level":"info","message":"Connected Chrzs2E7E1SaNFq7AAAA","timestamp":"2026-12-02T20:45:39.216Z"}
+{"level":"info","message":"Connected 4ZzbZWKLTbo6LLBNAAAA","timestamp":"2026-12-02T20:45:41.195Z"}
+{"level":"info","message":"Connected Xj_pKZShL3DRzHWtAAAA","timestamp":"2026-12-02T20:45:44.197Z"}
+{"level":"info","message":"Connected X60IX2B44mmPS4yDAAAA","timestamp":"2026-12-02T20:45:45.238Z"}
+{"level":"error","message":"Socket disconnected","socketId":"X60IX2B44mmPS4yDAAAA","timestamp":"2026-12-02T20:45:52.458Z"}
+{"level":"info","message":"Connected ASI8zDLqW45sY6wuAAAB","timestamp":"2026-12-02T20:45:53.038Z"}
+{"level":"info","message":"Order history received successfully","previousOrder":{"message":"Previous orders retrieved successfully","orders":[{"menuItems":[{"name":"Margherita Pizza","quantity":1}],"totalAmount":4500},{"menuItems":[{"name":"Margherita Pizza","quantity":1}],"totalAmount":4500},{"menuItems":[{"name":"Margherita Pizza","quantity":1}],"totalAmount":4500}]},"timestamp":"2026-12-02T20:46:16.925Z"}
+{"level":"info","message":"Connected CIAnajwkENnjEBZdAAAA","timestamp":"2026-12-02T20:47:38.216Z"}
+{"level":"info","message":"Connected V96GkVTWgr6Il9OiAAAA","timestamp":"2026-12-02T20:47:42.184Z"}
+{"level":"info","message":"Connected kBUnT6A5D15btB_EAAAA","timestamp":"2026-12-02T20:47:46.181Z"}
+{"level":"info","message":"Connected 8NwZiGQWLl-ZrxzhAAAA","timestamp":"2026-12-02T20:47:49.202Z"}
+{"level":"info","message":"Connected 4HP3iK0Kp0Xt4rA3AAAA","timestamp":"2026-12-02T20:47:57.198Z"}
+{"level":"info","message":"Connected LsfTCWOO4ky9xByaAAAA","timestamp":"2026-12-02T20:48:00.196Z"}
+{"level":"info","message":"Connected KN0fQKuPFfRdSVEbAAAA","timestamp":"2026-12-02T20:48:03.194Z"}
+{"level":"info","message":"Connected 9IWBboCwoIgD8KrQAAAA","timestamp":"2026-12-02T20:48:05.186Z"}
+{"level":"info","message":"Connected PLsNQ_7VyWhwHWmVAAAA","timestamp":"2026-12-02T20:48:08.203Z"}
+{"level":"info","message":"Connected KDheiLHYBMGNoG3hAAAA","timestamp":"2026-12-02T20:48:11.195Z"}
+{"level":"info","message":"Connected _sN32JAeioPkRXy-AAAA","timestamp":"2026-12-02T20:48:14.201Z"}
+{"level":"info","message":"Connected cIRxpR-QjUc9sWPrAAAA","timestamp":"2026-12-02T20:48:20.242Z"}
+{"level":"error","message":"Socket disconnected","socketId":"cIRxpR-QjUc9sWPrAAAA","timestamp":"2026-12-02T20:48:27.698Z"}
+{"level":"info","message":"Connected DFVzgEEkVPmE64GcAAAB","timestamp":"2026-12-02T20:48:28.386Z"}
+{"level":"info","message":"Order history received successfully","previousOrder":{"message":"Previous orders retrieved successfully","orders":[{"menuItems":[{"name":"Margherita Pizza","quantity":1}],"totalAmount":4500},{"menuItems":[{"name":"Margherita Pizza","quantity":1}],"totalAmount":4500},{"menuItems":[{"name":"Margherita Pizza","quantity":1}],"totalAmount":4500}]},"timestamp":"2026-12-02T20:48:53.782Z"}
+{"level":"info","message":"userInfo","timestamp":"2026-12-02T20:48:59.178Z","userExist":{"__v":0,"_id":"6b06b3c3894751604c34cbf4","createdAt":"2026-11-25T10:09:07.818Z","email":"san@gmail.com","name":"san","phone":"08111111111","updatedAt":"2026-11-25T10:09:07.818Z"}}
+{"error":"All fields are required","level":"error","message":"User check-Out error","timestamp":"2026-12-02T20:49:07.910Z"}
+{"level":"info","message":"userInfo","timestamp":"2026-12-02T20:49:14.361Z","userExist":{"__v":0,"_id":"6b06b3c3894751604c34cbf4","createdAt":"2026-11-25T10:09:07.818Z","email":"san@gmail.com","name":"san","phone":"08111111111","updatedAt":"2026-11-25T10:09:07.818Z"}}
+{"level":"info","message":"Connected 8z1ongSCPy1nd-7tAAAA","timestamp":"2026-12-02T20:49:50.188Z"}
+{"level":"info","message":"Connected FxyP6FnCpkr0ZU1MAAAA","timestamp":"2026-12-02T20:49:52.195Z"}
+{"level":"info","message":"Connected 8cdmjzkelfzdhVR-AAAA","timestamp":"2026-12-02T20:50:06.188Z"}
+{"level":"info","message":"Connected lOxZwlOadYPc1pPbAAAA","timestamp":"2026-12-02T20:50:12.207Z"}
+{"level":"error","message":"Socket disconnected","socketId":"lOxZwlOadYPc1pPbAAAA","timestamp":"2026-12-02T20:50:27.910Z"}
+{"level":"info","message":"Connected aCr8HX1b6xLPdtHwAAAB","timestamp":"2026-12-02T20:50:28.412Z"}
+{"level":"info","message":"Order history received successfully","previousOrder":{"message":"Previous orders retrieved successfully","orders":[{"menuItems":[{"name":"Margherita Pizza","quantity":1}],"totalAmount":4500},{"menuItems":[{"name":"Margherita Pizza","quantity":1}],"totalAmount":4500},{"menuItems":[{"name":"Margherita Pizza","quantity":1}],"totalAmount":4500}]},"timestamp":"2026-12-02T20:50:45.665Z"}
+{"level":"info","message":"userInfo","timestamp":"2026-12-02T20:51:29.032Z","userExist":{"__v":0,"_id":"6b06b3c3894751604c34cbf4","createdAt":"2026-11-25T10:09:07.818Z","email":"san@gmail.com","name":"san","phone":"08111111111","updatedAt":"2026-11-25T10:09:07.818Z"}}
+{"level":"info","message":"Order history received successfully","previousOrder":{"message":"Previous orders retrieved successfully","orders":[{"menuItems":[{"name":"Margherita Pizza","quantity":1}],"totalAmount":4500},{"menuItems":[{"name":"Margherita Pizza","quantity":1}],"totalAmount":4500},{"menuItems":[{"name":"Margherita Pizza","quantity":1}],"totalAmount":4500}]},"timestamp":"2026-12-02T20:51:44.702Z"}
+{"level":"info","message":"userInfo","timestamp":"2026-12-02T20:51:54.835Z","userExist":{"__v":0,"_id":"6b06b3c3894751604c34cbf4","createdAt":"2026-11-25T10:09:07.818Z","email":"san@gmail.com","name":"san","phone":"08111111111","updatedAt":"2026-11-25T10:09:07.818Z"}}
+{"level":"info","message":"Order placed successfully","orderData":{"amount":4500,"email":"san@gmail.com","orderId":"6b1084f0244b403f367e8103"},"timestamp":"2026-12-02T20:52:00.979Z"}
+{"level":"info","message":"Paystack payment intialized","orderId":"6b1084f0244b403f367e8103","payment":{"data":{"access_code":"wpbz6cl7euhdym3","authorization_url":"https://checkout.paystack.com/wpbz6cl7euhdym3","reference":"T447642005835996"},"message":"Authorization URL created","status":true},"timestamp":"2026-12-02T20:52:04.978Z"}
+{"Paymentreference":"T447642005835996","level":"info","message":"Payment reference saved","orderId":"6b1084f0244b403f367e8103","timestamp":"2026-12-02T20:52:05.241Z"}
+{"level":"error","message":"Socket disconnected","socketId":"aCr8HX1b6xLPdtHwAAAB","timestamp":"2026-12-02T20:52:28.435Z"}
+{"level":"info","message":"Connected sUwigiTvTx-oD-l5AAAC","timestamp":"2026-12-02T20:52:34.251Z"}
+{"level":"info","message":"Connected WOJAqBj9oop8mdeDAAAA","timestamp":"2026-12-02T20:52:54.194Z"}
+{"level":"info","message":"Connected EBv7Fv1EIVyehqBDAAAA","timestamp":"2026-12-02T20:52:58.200Z"}
+{"level":"info","message":"Connected YPQMaWwAMuNah5BJAAAA","timestamp":"2026-12-02T20:53:00.199Z"}
+{"level":"info","message":"Connected L9Kq9h2FvKhUnT8CAAAA","timestamp":"2026-12-02T20:53:04.183Z"}
+{"level":"info","message":"Connected 9eaFfbatoO5RjZNmAAAA","timestamp":"2026-12-02T20:53:07.183Z"}

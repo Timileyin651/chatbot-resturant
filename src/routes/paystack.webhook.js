@@ -2,6 +2,7 @@
 const express = require('express');
 const crypto = require('crypto');
 const router = express.Router();
+const logger = require('../utils/logger')
 
 const orderService = require('../services/order.service');
 
@@ -15,6 +16,7 @@ router.post(
 
             // Check required information
             if (!secret || !Buffer.isBuffer(req.body) || !signature) {
+                logger.error('Missing webhook secret, raw body or signature')
                 console.error('Missing webhook secret, raw body or signature');
                 return res.sendStatus(401);
             }
@@ -35,14 +37,18 @@ router.post(
                     receivedSignature
                 )
             ) {
+                logger.error('Invalid Paystack webhook signature')
                 console.error('Invalid Paystack webhook signature');
                 return res.sendStatus(401);
             }
 
             // Parse webhook event after signature verification
             const event = JSON.parse(req.body.toString('utf8'));
-
+            logger.info('Paystack webhook event',{
+                event
+            });
             console.log('Paystack webhook event:', event.event);
+            
 
             // Ignore events we do not process
             if (event.event !== 'charge.success') {
@@ -57,6 +63,9 @@ router.post(
             );
 
             if (!order) {
+                logger.error('Order not found', {
+                    invalidReference: transaction.reference
+                });
                 console.error('Order not found:', transaction.reference);
                 return res.sendStatus(200);
             }
@@ -74,6 +83,9 @@ router.post(
                     order._id.toString();
 
             if (!isValid) {
+                logger.error('Payment validation failed', {
+                    invalidReference: transaction.reference
+                });
                 console.error('Payment validation failed:', transaction.reference);
                 return res.sendStatus(200);
             }
@@ -85,12 +97,18 @@ router.post(
                     'paid'
                 );
             }
+            logger.info('Payment successfully confirmed', {
+                reference: transaction.reference
 
+            })
             console.log('Payment successfully confirmed:', transaction.reference);
 
             return res.sendStatus(200);
 
         } catch (error) {
+            logger.error('Paystack webhook error', {
+                error:error.message
+            })
             console.error('Paystack webhook error:', error);
             return res.sendStatus(500);
         }

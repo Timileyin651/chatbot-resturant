@@ -10,7 +10,10 @@ const logger = winston.createLogger({
         new winston.transports.Console(),
 
         new winston.transports.File({
-            filename: 'lohs/app.log'
+            filename: 'logs/app.log'
         })
     ]
-})
+});
+
+module.exports = logger
+

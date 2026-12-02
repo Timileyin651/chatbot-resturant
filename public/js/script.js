@@ -46,12 +46,12 @@ function showCurrentOrder() {
     };
   });
   let total = 0;
-  console.log("Cart:", cart);
-  console.log("Lookup:", lookup);
+  // console.log("Cart:", cart);
+  // console.log("Lookup:", lookup);
 
   cart.forEach(({ menuItem, quantity }) => {
     const item = lookup[menuItem];
-    console.log("Matching item:", item);
+    // console.log("Matching item:", item);
     if (!item) return;
 
     const subtotal = item.price * quantity;
@@ -137,7 +137,7 @@ function showOrderHistory(previousOrders){
 }
 
 function displayOrder() {
-  messageInput.placeholder = "Enter 99 to checkout order";
+  messageInput.placeholder = "Click to order and Enter 99 to checkout order";
   const menuContainer = document.querySelector(".menu-items");
   //prevents duplicate event listeners
   if (menuContainer.dataset.listenerAttached === "true") return;
@@ -147,7 +147,7 @@ function displayOrder() {
     if (!cartButton) return;
     e.preventDefault();
     e.stopPropagation();
-    console.log("Cart-clicked");
+    // console.log("Cart-clicked");
     // const item = cartButton.closest(".menu-item");
     const confirmOrder = confirm("Do you want to place this order?");
     if (!confirmOrder) return;
@@ -167,7 +167,7 @@ function displayOrder() {
     } else {
       cart.push(orderData);
     }
-    console.log("Current cart:", cart);
+    // console.log("Current cart:", cart);
   });
 }
 
@@ -178,7 +178,7 @@ function setHidden(element, hidden) {
 }
 
 socket.on("connect", () => {
-  console.log("Connected", socket.id);
+  // console.log("Connected", socket.id);
 });
 
 chatForm.addEventListener("submit", (e) => {
@@ -195,13 +195,14 @@ chatForm.addEventListener("submit", (e) => {
     setHidden(emailInput, true);
     setHidden(phoneInput, true);
     setHidden(currentOrder, true);
-    if (isCheckedIn) {
-      setHidden(currentOrder, true);
-      setHidden(menuCard, true);
-      menuCard.open = true;
-      return;
-    }
-    console.log(payload);
+    setHidden(orderHistory, true);
+    // if (isCheckedIn) {
+    //   setHidden(currentOrder, true);
+    //   setHidden(menuCard, true);
+    //   menuCard.open = true;
+    //   return;
+    // }
+    // console.log(payload);
     if (payload.name && payload.email && payload.phone) {
       socket.emit("user:checkIn", payload, (response) => {
         if (!response) {
@@ -209,13 +210,13 @@ chatForm.addEventListener("submit", (e) => {
           return;
         }
         if (response.success) {
-          isCheckedIn = true;
+          // isCheckedIn = true;
           userName.textContent = response.data.name;
           setHidden(menuCard, false);
           setHidden(userInput, true);
           setHidden(phoneInput, true);
           setHidden(emailInput, true);
-          console.log("User registered successfully:", response.data);
+          // console.log("User registered successfully:", response.data);
           displayOrder();
         } else {
           console.log(response.message);
@@ -223,25 +224,26 @@ chatForm.addEventListener("submit", (e) => {
       });
     }
   } else if (promptNumber === 97) {
-    console.log("me");
+    setHidden(orderHistory,true);
     showCurrentOrder();
-    isCheckedIn = false;
+    // isCheckedIn = false;
   }
   else if (promptNumber === 0){
     cart.length = 0;
     cart = [];
     showCurrentOrder();
     console.log('Cart cleared:', cart)
-    isCheckedIn = false;
+    // isCheckedIn = false;
   }
   else if (promptNumber === 99){
+    setHidden(orderHistory, true);
     const payload = {
       email: emailInput.value.trim().toLowerCase(),
       menuItems: cart
     }
     if(cart.length <= 0){
       showCurrentOrder();
-      isCheckedIn = false;
+      // isCheckedIn = false;
     }
     console.log(payload);
     socket.emit("user:checkOut", payload, (response) => {
@@ -250,9 +252,9 @@ chatForm.addEventListener("submit", (e) => {
         return;
       }
       if(response.success){
-        console.log("Order created:", response.data.orderId);
-        console.log("Payment reference:", response.data.reference);
-        console.log("authorizationUrl", response.data.authorizationUrl)
+        // console.log("Order created:", response.data.orderId);
+        // console.log("Payment reference:", response.data.reference);
+        // console.log("authorizationUrl", response.data.authorizationUrl)
         window.location.href = response.data.authorizationUrl;
         // cart  = [];
       } else{
@@ -271,7 +273,7 @@ chatForm.addEventListener("submit", (e) => {
         return;
       }
       if(response.success){
-        isCheckedIn = true;
+        // isCheckedIn = true;
         setHidden(menuCard, true);
         setHidden(userInput, true);
         setHidden(phoneInput, true);

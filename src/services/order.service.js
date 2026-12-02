@@ -1,6 +1,7 @@
 const User = require("../models/user.model");
 const Menu = require("../models/menu.model");
 const Order = require("../models/order.model");
+const logger = require('../utils/logger')
 
 async function placeOrder(payload) {
   const { email, menuItems } = payload;

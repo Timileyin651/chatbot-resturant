@@ -8,6 +8,7 @@ const path = require("path");
 const userRouter = require("./routes/user.route");
 const webhookRouter = require("./routes/paystack.webhook");
 const paymentRouter = require("./routes/payment.route");
+const logger = require('./utils/logger')
 
 const Menu = require("./models/menu.model");
 
@@ -85,7 +86,8 @@ app.use((req, res) => {
 
 //global error handler
 app.use((err, req, res, next) => {
-    console.error("Application Error:", err);
+    logger.error('Application Error',{error:err.message})
+    // console.error("Application Error:", err);
     return res.status(500).send("Something went wrong. Please try again.");
 });
 

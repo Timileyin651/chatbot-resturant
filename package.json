@@ -24,7 +24,8 @@
     "joi": "^18.3.2",
     "logger": "^0.0.1",
     "mongoose": "^9.12.3",
-    "socket.io": "^4.8.4"
+    "socket.io": "^4.8.4",
+    "winston": "^3.19.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

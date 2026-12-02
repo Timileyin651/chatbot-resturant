@@ -2,11 +2,11 @@ const User = require("../models/user.model");
 const userService = require('../services/user.service')
 const orderService = require('../services/order.service');
 const paysackService = require('../services/paystack.service');
+const logger = require('../utils/logger')
 
 function registerChatSocket(io) {
   io.on("connection", (socket) => {
-    console.log(`Connected ${socket.id}`);
-    // socket.join(`user:${socket}`)
+    logger.info(`Connected ${socket.id}`)
     socket.on("user:checkIn", async (payload, callback) => {
       try {
         const { name, email, phone } = payload || {};
@@ -23,17 +23,19 @@ function registerChatSocket(io) {
         });
         if(!userExist){
             const user = await userService.createUser(payload);
+            logger.info('userInfo',{userExist});
             return callback?.({
             success: true,
             data: user,
           });
         }
+        logger.info('userInfo',{userExist});
         return callback?.({
             success: true,
             data: userExist,
           });
       } catch (error) {
-        console.error("User check-in error:", error);
+        logger.error("User check-in error", {error:error.message})
         return callback?.({
           success: false,
           message: "Unable to register user",
@@ -51,11 +53,14 @@ function registerChatSocket(io) {
           });
         }
         const orderData = await orderService.placeOrder({email,menuItems});
-        console.log('OrderData', orderData);
+        logger.info('Order placed successfully', {orderData})
+        // console.log('OrderData', orderData);
         // console.log('OrderData', menuItems);
         const payment = await paysackService.initializeTransaction(orderData);
-        console.log("PaymentData", payment)
+        logger.info('Paystack payment intialized', {payment,orderId: orderData.orderId})
+        // console.log("PaymentData", payment)
         await orderService.savePaymentReference(orderData.orderId,payment.data.reference)
+        logger.info('Payment reference saved', {orderId:orderData.orderId, Paymentreference: payment.data.reference})
         return callback?.({
           success:true,
           data: {
@@ -65,7 +70,8 @@ function registerChatSocket(io) {
           }
         });
       } catch (error) {
-        console.error("User check-Out error:", error);
+        logger.error("User check-Out error", {error:error.message})
+        // console.error("User check-Out error:", error);
         return callback?.({
           success: false,
           message: "Unable to checkout",
@@ -84,6 +90,7 @@ function registerChatSocket(io) {
           });
         }
         const previousOrder = await orderService.getPreviousOrders(email)
+        logger.info("Order history received successfully",{previousOrder})
         // console.log(JSON.stringify(previousOrder, null, 3));
         return callback?.({
           success:true,
@@ -93,7 +100,8 @@ function registerChatSocket(io) {
           }
         })
       } catch (error) {
-        console.log('user:previousOrder', error);
+        logger.error("user:previousOrder",{error:error.message})
+        // console.log('user:previousOrder', error);
         return callback?.({
           success: false,
           message: error.message || "Unable to retrieve previous orders"
@@ -103,7 +111,10 @@ function registerChatSocket(io) {
 
 
     socket.on("disconnect", () => {
-      console.log(`Disconnected: ${socket.id}`);
+      logger.error("Socket disconnected", {
+        socketId : `${socket.id}`
+      })
+      // console.log(`Disconnected: ${socket.id}`);
     });
   });
 }
